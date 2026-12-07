@@ -26,7 +26,8 @@
     "react-native-web": "~0.21.0"
   },
   "devDependencies": {
-    "@expo/cli": "^54.0.0"
+    "@expo/cli": "^54.0.0",
+    "babel-preset-expo": "~54.0.12"
   },
   "expo": {
     "name": "Yarn Stock",

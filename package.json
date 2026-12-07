@@ -1,0 +1,49 @@
+{
+  "name": "yarn-stock",
+  "version": "1.0.0",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "export": "expo export --platform web",
+    "deploy": "gh workflow run deploy.yml",
+    "build": "expo export --platform web && node scripts-post-export.js"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "idb-keyval": "^6.2.2",
+    "expo": "~54.0.0",
+    "expo-document-picker": "~14.0.7",
+    "expo-file-system": "~19.0.17",
+    "expo-image-picker": "~17.0.8",
+    "expo-image-manipulator": "~14.0.7",
+    "expo-sharing": "~14.0.7",
+    "expo-status-bar": "~3.0.9",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-web": "~0.21.0"
+  },
+  "devDependencies": {
+    "@expo/cli": "^54.0.0"
+  },
+  "expo": {
+    "name": "Yarn Stock",
+    "slug": "yarn-stock",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "name": "Yarn Stock",
+      "shortName": "Yarn Stock",
+      "themeColor": "#f6f1e9",
+      "backgroundColor": "#f6f1e9"
+    },
+    "plugins": [
+      "expo-image-picker"
+    ]
+  }
+}

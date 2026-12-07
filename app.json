@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Yarn Stock",
+    "slug": "yarn-stock",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "name": "Yarn Stock",
+      "shortName": "Yarn Stock",
+      "themeColor": "#f6f1e9",
+      "backgroundColor": "#f6f1e9"
+    },
+    "plugins": [
+      "expo-image-picker"
+    ]
+  }
+}

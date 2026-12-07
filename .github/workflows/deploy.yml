@@ -1,22 +1,52 @@
 name: Deploy Expo web to GitHub Pages
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
+
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: EXPO_BASE_PATH=/${GITHUB_REPOSITORY#*/} npx expo export --platform web
-      - run: node scripts-post-export.js
-      - uses: peaceiris/actions-gh-pages@v4
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Export web app
+        run: EXPO_BASE_PATH=/${GITHUB_REPOSITORY#*/} npx expo export --platform web
+
+      - name: Post-process export
+        run: node scripts-post-export.js
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

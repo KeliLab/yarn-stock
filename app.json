@@ -7,7 +7,7 @@
     "userInterfaceStyle": "light",
     "web": {
       "bundler": "metro",
-      "output": "static",
+      "output": "single",
       "name": "Yarn Stock",
       "shortName": "Yarn Stock",
       "themeColor": "#f6f1e9",
